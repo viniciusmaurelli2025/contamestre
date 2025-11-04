@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContaMestre</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary-rgb: 0 122 94; /* #007A5E */
+      --color-accent-rgb: 255 200 87; /* #FFC857 */
+      --color-dark-gray-rgb: 31 41 55; /* #1F2937 */
+    }
+  </style>
+  <script>
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? `${parseInt(result[1], 16)} ${parseInt(result[2], 16)} ${parseInt(result[3], 16)}` : null;
+    }
+
+    // Apply theme from localStorage on initial load
+    try {
+      const savedTheme = localStorage.getItem('contaMestreTheme');
+      if (savedTheme) {
+        const { primaryColor, accentColor } = JSON.parse(savedTheme);
+        if (primaryColor) {
+          document.documentElement.style.setProperty('--color-primary-rgb', hexToRgb(primaryColor));
+        }
+        if (accentColor) {
+          document.documentElement.style.setProperty('--color-accent-rgb', hexToRgb(accentColor));
+        }
+      }
+    } catch (e) {
+      console.error('Failed to apply saved theme.', e);
+    }
+    
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-green': 'rgb(var(--color-primary-rgb) / <alpha-value>)',
+            'accent-yellow': 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+            'dark-gray': 'rgb(var(--color-dark-gray-rgb) / <alpha-value>)',
+            'light-gray': '#F3F4F6',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-light-gray">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
