@@ -21,3 +21,9 @@ export default defineConfig(({ mode }) => {
       }
     };
 });
+import { defineConfig } from 'vite'
+export default defineConfig({
+  // ajuste o nome do seu repositório
+  base: '/contamestre/',
+  // … outros settings …
+})
